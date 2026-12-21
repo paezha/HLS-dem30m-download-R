@@ -44,6 +44,29 @@ directory, which is often read-only.
 Each input Shapefile must include its `.shp`, `.shx`, `.dbf`, and `.prj`
 components. Multiple features in a file are treated as one site.
 
+## Interface examples
+
+### Select and preview sites
+
+Add site Shapefiles, choose the output directory and products, then preview
+the site locations on the map.
+
+![Shiny interface showing site inputs and the map preview](inst/extdata/ui-screenshots/01-sites-map.png)
+
+### Review HLS search results
+
+The search results page summarizes available granules, acquisitions, sensors,
+and per-granule cloud and coverage information before downloading.
+
+![Shiny interface showing HLS search results](inst/extdata/ui-screenshots/02-hls-search-results.png)
+
+### Preview downloaded DTM
+
+The results page can display the downloaded GEDTM30 terrain raster and its
+elevation range.
+
+![Shiny interface showing a downloaded GEDTM30 DTM](inst/extdata/ui-screenshots/03-dtm-results.png)
+
 ## Credentials
 
 HLS downloads require a NASA Earthdata token. DTM downloads require an
