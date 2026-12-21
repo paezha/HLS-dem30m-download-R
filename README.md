@@ -30,11 +30,8 @@ remotes::install_github(
 The GitHub repository is named `HLS-dem30m-download-R`; the R package name
 used in R commands is `dem30mDownloadR`.
 
-After installation, launch the graphical interface with:
-
-```r
-dem30mDownloadR::run_satellite_app()
-```
+To open the interface after installation, see
+[Launch the graphical interface](#launch-the-graphical-interface) below.
 
 ## Launch the graphical interface
 
