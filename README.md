@@ -1,4 +1,4 @@
-# dem30mDownloadR
+# HLS-dem30m-download-R
 
 Download multi-site **Harmonized Landsat and Sentinel-2 (HLS) v2.0 imagery**
 and **GEDTM30 Digital Terrain Model (DTM)** data using a graphical interface
@@ -10,18 +10,31 @@ or command line.
   Point and line sites require a positive buffer. The standalone
   `download_gedtm30()` helper also accepts GeoJSON polygons.
 
-## Install
+## Installation
+
+Use R 4.2 or later. The following steps install the package from GitHub and
+include its optional dependencies and vignette.
 
 ```r
+# Run once if remotes is not already installed.
 install.packages("remotes")
+
+# Install or update the package from GitHub.
 remotes::install_github(
   "xinnix73/HLS-dem30m-download-R",
-  dependencies = TRUE
+  dependencies = TRUE,
+  build_vignettes = TRUE
 )
 ```
 
-The package requires R 4.2 or later. Optional application dependencies are
-installed from CRAN when `dependencies = TRUE` is used.
+The GitHub repository is named `HLS-dem30m-download-R`; the R package name
+used in R commands is `dem30mDownloadR`.
+
+After installation, launch the graphical interface with:
+
+```r
+dem30mDownloadR::run_satellite_app()
+```
 
 ## Launch the graphical interface
 
