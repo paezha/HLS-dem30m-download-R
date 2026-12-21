@@ -5,4 +5,9 @@
 *.tar.gz
 OPENtopography_key.txt
 OPENtOPOGRAPHY key.txt
+earthdata_token.txt
+opentopography_key.txt
+*token*.txt
+*api*key*.txt
+.Renviron
 *.key

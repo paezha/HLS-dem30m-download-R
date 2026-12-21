@@ -1,62 +1,111 @@
 # dem30mDownloadR
 
-`dem30mDownloadR` downloads 30 m GEDTM30 Digital Terrain Model (DTM) data from
-[OpenTopography](https://opentopography.org/) for a polygon boundary.
+Download multi-site **Harmonized Landsat and Sentinel-2 (HLS) v2.0 imagery**
+and **GEDTM30 Digital Terrain Model (DTM)** data using a graphical interface
+or command line.
 
-## Installation
+- HLS: NASA LP DAAC HLSL30 (Landsat 8/9) and HLSS30 (Sentinel-2), 30 m
+- DTM: OpenTopography GEDTM30, 30 m bare-earth elevation, EGM2008 vertical datum
+- Multi-site inputs: ESRI Shapefiles (`.shp`, `.shx`, `.dbf`, and `.prj`).
+  Point and line sites require a positive buffer. The standalone
+  `download_gedtm30()` helper also accepts GeoJSON polygons.
+
+## Install
 
 ```r
 install.packages("remotes")
 remotes::install_github(
   "xinnix73/dem30m-download-R",
-  build_vignettes = TRUE
+  dependencies = TRUE
 )
 ```
 
-The package requires the spatial packages `sf` and `terra`.
+The package requires R 4.2 or later. Optional application dependencies are
+installed from CRAN when `dependencies = TRUE` is used.
 
-## Quick start
-
-Create a text file containing only your OpenTopography API key. The key is
-read locally and is never written to output metadata.
+## Launch the graphical interface
 
 ```r
-library(dem30mDownloadR)
-
-result <- download_gedtm30(
-  vector_path = "boundary.geojson",
-  api_key_path = "OPENtopography_key.txt",
-  output_dir = "dem-output",
-  buffer_m = 60,
-  resolution_m = 30
-)
-result$output_path
+dem30mDownloadR::run_satellite_app()
 ```
 
-Use `dry_run = TRUE` to validate the boundary and inspect the request without
-reading the key or downloading data. GeoJSON boundaries should use WGS84;
-shapefiles must include `.shp`, `.shx`, `.dbf`, and `.prj` files.
+The interface supports site selection, HLS search, DTM request planning,
+download progress, resumable downloads, and preview of generated raster
+products. Settings and default credential files are stored in the user's
+R data directory returned by:
 
-## Included sample data
+```r
+tools::R_user_dir("dem30mDownloadR", "data")
+```
 
-The `inst/extdata/` directory contains the sample SCBI boundary, the original
-GEDTM30 GeoTIFF, and a preview image. The sample data are provided for
-demonstration and testing; do not commit an API key.
+This keeps user settings and credentials out of the installed package
+directory, which is often read-only.
 
-### DTM overview
+Each input Shapefile must include its `.shp`, `.shx`, `.dbf`, and `.prj`
+components. Multiple features in a file are treated as one site.
 
-The following figure shows the sample 30 m GEDTM30 DTM with terrain shading and the
-boundary outline.
+## Credentials
 
-![SCBI GEDTM30 DTM overview](inst/extdata/GEDTM30_DEM_overview.png)
+HLS downloads require a NASA Earthdata token. DTM downloads require an
+OpenTopography API key. Supply them through the interface, or set these
+environment variables in your local R session:
 
-## Vignette
+- `EARTHDATA_TOKEN`
+- `OPENTOPOGRAPHY_API_KEY`
 
-After installation, open the reproducible example with:
+Alternatively, place `earthdata_token.txt` or `opentopography_key.txt` in the
+user data directory above. Never commit tokens or keys to a repository. The
+application saves settings and file paths, but does not save credentials typed
+into its password fields.
+
+## Command line
+
+The exported CLI helper launches the bundled command-line program:
+
+```r
+dem30mDownloadR::run_satellite_cli(c(
+  "--shp-list", "sites.txt",
+  "--out", "D:/satellite-output",
+  "--tasks", "hls,dtm",
+  "--start", format(Sys.Date() - 90),
+  "--end", as.character(Sys.Date())
+))
+```
+
+Use `dem30mDownloadR::run_satellite_cli("--help")` to see the CLI usage.
+The CLI also supports `--shp` with one or more vector paths, `--sensors`,
+`--workers`, per-product buffer and resolution settings, and overwrite options.
+
+## Included sample data and vignette
+
+The package includes an SCBI sample boundary and a GEDTM30 GeoTIFF in
+`inst/extdata/`. The reproducible vignette demonstrates loading, summarizing,
+and plotting these files:
 
 ```r
 vignette("gedtm30-example", package = "dem30mDownloadR")
 ```
+
+The sample files can be located after installation with `system.file()`:
+
+```r
+dem <- terra::rast(system.file(
+  "extdata", "GEDTM30_API_original.tif",
+  package = "dem30mDownloadR"
+))
+boundary <- sf::st_read(system.file(
+  "extdata", "boundary_buffer.geojson",
+  package = "dem30mDownloadR"
+))
+```
+
+## Download outputs
+
+Each site is written to its own subdirectory. HLS output includes a 30 m
+multi-band GeoTIFF per acquisition, angle rasters, an area-of-interest mask,
+and acquisition metadata. DTM output includes the original API GeoTIFF, a
+projected and buffered terrain raster, the buffered boundary, and provenance
+metadata. HLS acquisitions can resume from completed results when rerun.
 
 ## License
 

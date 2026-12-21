@@ -1,17 +1,18 @@
 Package: dem30mDownloadR
 Type: Package
-Title: Download 30 Meter GEDTM30 Digital Terrain Model Data
-Version: 0.1.2
+Title: Download HLS and GEDTM30 Satellite Data
+Version: 0.2.0
 Depends:
     R (>= 4.1.0)
 Authors@R: person("Yihao", "Xin", email = "xinyihao123@foxmail.com",
     role = c("aut", "cre"))
 Author: Yihao Xin [aut, cre]
 Maintainer: Yihao Xin <xinyihao123@foxmail.com>
-Description: Downloads 30 meter GEDTM30 Digital Terrain Model data from
-    OpenTopography for a polygon boundary. The package reads an API key from a local text
-    file, supports GeoJSON and shapefile boundaries, automatically selects a
-    meter-based UTM coordinate reference system, and writes a masked GeoTIFF.
+Description: Downloads Harmonized Landsat and Sentinel-2 (HLS) imagery from
+    NASA Earthdata and 30 meter GEDTM30 Digital Terrain Model data from
+    OpenTopography for multiple polygon, line, or point sites. Includes a
+    Shiny interface and a command-line tool. Credentials are supplied
+    locally by users through environment variables, files, or the interface.
 License: MIT + file LICENSE
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
@@ -21,8 +22,14 @@ Imports:
     sf,
     terra
 Suggests:
+    bslib,
+    callr,
     knitr,
+    later,
+    leaflet,
+    openssl,
     rmarkdown,
+    shiny,
     testthat (>= 3.0.0)
 Config/testthat/edition: 3
 Config/roxygen2/version: 8.1.0

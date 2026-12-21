@@ -1,0 +1,7 @@
+# 每行一个站点矢量（.shp），同目录下需要有 .shx、.dbf、.prj
+# 可以写绝对路径，也可以写相对于本文件的路径；路径里有空格时可以加双引号
+# 以 # 开头的行会被忽略
+#
+# D:/Forest_AOI/SCBI_boundary.shp
+# D:/Forest_AOI/Harvard_Forest.shp
+# sites/site_c.shp
