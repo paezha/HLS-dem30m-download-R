@@ -15,7 +15,7 @@ or command line.
 ```r
 install.packages("remotes")
 remotes::install_github(
-  "xinnix73/dem30m-download-R",
+  "xinnix73/HLS-dem30m-download-R",
   dependencies = TRUE
 )
 ```
